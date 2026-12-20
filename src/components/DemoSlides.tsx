@@ -1,102 +1,10 @@
-import { Window, PulseMock, BusMock, LearnMock } from "./Mockups";
+import { Window, BusMock, LearnMock } from "./Mockups";
 
 export type Slide = { tab: string; title: string; body: string; render: () => React.ReactNode };
-
-function Line({ color, pts, fill }: { color: string; pts: number[]; fill?: boolean }) {
-  const w = 400, h = 120;
-  const max = Math.max(...pts), min = Math.min(...pts);
-  const xy = pts.map((v, i) => [(i / (pts.length - 1)) * w, h - 8 - ((v - min) / (max - min || 1)) * (h - 20)]);
-  const d = xy.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
-  return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="h-32 w-full" preserveAspectRatio="none">
-      {fill && <path d={`${d} L${w} ${h} L0 ${h} Z`} fill={color} opacity={0.15} />}
-      <path d={d} fill="none" stroke={color} strokeWidth={2.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-    </svg>
-  );
-}
 
 const Card = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
   <div className={`rounded-xl border border-white/10 bg-white/[0.03] p-4 ${className}`}>{children}</div>
 );
-
-/* ---------------- PULSE ---------------- */
-function PulseAlerts() {
-  const items = [
-    ["Slack", "#ops", "checkout.acme-store.com returned 503 from 2 regions", "2:04 AM", "bg-rose-400"],
-    ["SMS", "+1 ••• 0142", "DOWN: checkout.acme-store.com (Frankfurt, Virginia)", "2:04 AM", "bg-rose-400"],
-    ["Email", "team@acme.com", "Recovered: checkout.acme-store.com is back (4m 12s)", "2:08 AM", "bg-emerald-400"],
-    ["Webhook", "PagerDuty", "Incident #2291 resolved automatically", "2:08 AM", "bg-emerald-400"],
-  ];
-  return (
-    <Window title="pulse.kestrelworks.app / alerts">
-      <div className="space-y-2 p-4">
-        {items.map(([ch, to, msg, t, c]) => (
-          <Card key={msg} className="flex items-start gap-3">
-            <span className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${c}`} />
-            <div className="min-w-0 flex-1">
-              <p className="text-sm text-white">{msg}</p>
-              <p className="mt-0.5 text-xs text-slate-500">via {ch} → {to}</p>
-            </div>
-            <span className="text-xs text-slate-500">{t}</span>
-          </Card>
-        ))}
-        <div className="grid grid-cols-4 gap-2 pt-1 text-center text-xs text-slate-300">
-          {["Email", "SMS", "Slack", "Discord"].map((c) => (
-            <div key={c} className="rounded-lg border border-emerald-400/30 bg-emerald-400/10 py-2">✓ {c}</div>
-          ))}
-        </div>
-      </div>
-    </Window>
-  );
-}
-
-function PulseStatus() {
-  const svc = [["Website", "Operational"], ["API", "Operational"], ["Checkout", "Degraded performance"], ["Email delivery", "Operational"]];
-  return (
-    <Window title="status.acme-store.com">
-      <div className="p-5">
-        <div className="rounded-xl border border-emerald-400/30 bg-emerald-400/10 p-4 text-center text-emerald-300">
-          <p className="text-lg font-semibold">● All systems operational</p>
-          <p className="text-xs text-emerald-200/70">Updated 30 seconds ago</p>
-        </div>
-        <div className="mt-4 divide-y divide-white/10 rounded-xl border border-white/10">
-          {svc.map(([n, s]) => (
-            <div key={n} className="flex items-center justify-between p-3 text-sm">
-              <span className="text-white">{n}</span>
-              <span className={s === "Operational" ? "text-emerald-400" : "text-amber-400"}>{s}</span>
-            </div>
-          ))}
-        </div>
-        <p className="mt-3 text-xs text-slate-500">90-day uptime: <span className="text-white">99.94%</span> · Your logo, your colors, your domain.</p>
-      </div>
-    </Window>
-  );
-}
-
-function PulseReport() {
-  const a = [140, 132, 150, 128, 120, 135, 210, 180, 150, 140, 125, 118, 130, 122, 119, 124, 128, 121];
-  return (
-    <Window title="pulse.kestrelworks.app / reports">
-      <div className="p-4">
-        <div className="grid grid-cols-3 gap-3">
-          {[["P95 response", "212 ms"], ["Uptime", "99.94%"], ["Checks run", "128,640"]].map(([l, v]) => (
-            <Card key={l}><p className="text-[11px] text-slate-500">{l}</p><p className="mt-1 text-lg font-semibold text-white">{v}</p></Card>
-          ))}
-        </div>
-        <Card className="mt-3">
-          <p className="mb-1 text-xs text-slate-400">Response time · last 24 hours</p>
-          <Line color="#38bdf8" pts={a} fill />
-          <div className="mt-1 flex justify-between text-[10px] text-slate-500"><span>00:00</span><span>12:00</span><span>now</span></div>
-        </Card>
-        <div className="mt-3 flex gap-2 text-xs">
-          {["Frankfurt 118ms", "Virginia 131ms", "Singapore 176ms", "São Paulo 164ms"].map((r) => (
-            <span key={r} className="rounded-full border border-white/10 bg-white/[0.03] px-2 py-1 text-slate-300">{r}</span>
-          ))}
-        </div>
-      </div>
-    </Window>
-  );
-}
 
 /* ---------------- BUS ROUTE ---------------- */
 function BusFare() {
@@ -222,12 +130,6 @@ function LearnProgress() {
 }
 
 export const demoSlides: Record<string, Slide[]> = {
-  pulse: [
-    { tab: "Dashboard", title: "Everything at a glance", body: "See every monitor, its response time and 30-day uptime on one live screen.", render: () => <PulseMock /> },
-    { tab: "Alerts", title: "Alerts that reach you instantly", body: "Slack, SMS, email and webhooks — confirmed from a second region so you never get false alarms.", render: () => <PulseAlerts /> },
-    { tab: "Status page", title: "A status page your customers trust", body: "Publish a branded page on your own domain. It updates itself the moment something changes.", render: () => <PulseStatus /> },
-    { tab: "Reports", title: "Performance you can prove", body: "Response-time charts per region and uptime reports you can share with clients.", render: () => <PulseReport /> },
-  ],
   "bus-route": [
     { tab: "Plan", title: "Pick two stops, get the best route", body: "Choose fewest stops or lowest fare, and watch a bus drive the route on the map.", render: () => <BusMock /> },
     { tab: "Fare", title: "Know the fare before you board", body: "Base fare, zone charges and transfer fees — every rupee explained, leg by leg.", render: () => <BusFare /> },

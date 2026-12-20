@@ -17,7 +17,7 @@ export default function About() {
             hovering perfectly still before it strikes — our software stays quietly in the background until the exact
             moment you need it.
           </p>
-          <p>We&apos;re launching with three products:</p>
+          <p>We&apos;re launching with two products:</p>
           <ul className="space-y-3">
             {products.map((p) => (
               <li key={p.slug}>
@@ -28,7 +28,7 @@ export default function About() {
           </ul>
         </div>
         <div className="mt-16 grid gap-6 sm:grid-cols-3">
-          {[["3", "Products at launch"], ["100%", "Remote team"], ["24/7", "Monitoring uptime"]].map(([n, l]) => (
+          {[["2", "Products at launch"], ["100%", "Remote team"], ["Free", "Plan on every product"]].map(([n, l]) => (
             <div key={l} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
               <p className="text-3xl font-semibold text-white">{n}</p>
               <p className="mt-1 text-sm text-slate-400">{l}</p>
