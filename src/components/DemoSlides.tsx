@@ -1,4 +1,4 @@
-import { Window, PulseMock, LedgerMock } from "./Mockups";
+import { Window, PulseMock, LedgerMock, BusMock } from "./Mockups";
 
 export type Slide = { tab: string; title: string; body: string; render: () => React.ReactNode };
 
@@ -176,12 +176,65 @@ function LedgerReports() {
   );
 }
 
+/* ---------------- BUS ROUTE ---------------- */
+function BusFare() {
+  return (
+    <Window title="busroute.kestrelworks.app / fare">
+      <div className="p-4">
+        <p className="text-sm text-white">Surjani Town → Nagan → Safoora → Johar Mor → NIPA</p>
+        <div className="mt-4 flex h-9 overflow-hidden rounded-lg text-xs font-bold text-slate-900">
+          <div className="flex items-center justify-center bg-slate-300" style={{ width: "33%" }}>Base 30</div>
+          <div className="flex items-center justify-center bg-purple-300" style={{ width: "44%" }}>Zones 40</div>
+          <div className="flex items-center justify-center bg-amber-300" style={{ width: "23%" }}>Transfers 20</div>
+        </div>
+        <p className="mt-2 text-xs text-slate-400">Rs 30 base + Rs 40 (2 zones crossed) + Rs 20 (2 transfers) = <b className="text-orange-400">Rs 90</b></p>
+        <div className="mt-4 space-y-2">
+          {[["Green line", "#2FD07A", "Surjani Town → Nagan"], ["Transfer at Nagan · +Rs 10", "#FFB020", "Dashed link → Safoora"], ["Transfer at Safoora · +Rs 10", "#FF5C66", "Red line → Johar Mor → NIPA"]].map(([a, c, b]) => (
+            <Card key={a} className="flex items-center gap-3 !p-3 text-sm">
+              <span className="h-6 w-1.5 rounded" style={{ background: c }} />
+              <div><p className="text-white">{a}</p><p className="text-xs text-slate-500">{b}</p></div>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </Window>
+  );
+}
+
+function BusBfs() {
+  const q = [0, 1, 2, 6, 3, 7];
+  return (
+    <Window title="busroute.kestrelworks.app / search viewer">
+      <div className="p-4">
+        <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-sm text-slate-200">Take <b className="text-amber-400">Nagan</b> from the queue. Add its unvisited neighbours: N. Nazimabad, Safoora.</div>
+        <div className="mt-3 flex flex-wrap items-center gap-1.5 font-mono text-xs">
+          <span className="text-slate-500">queue[]</span>
+          {q.map((v, i) => <span key={i} className={`rounded-md border px-2.5 py-1 ${i === 1 ? "border-amber-400 bg-amber-400 text-slate-900" : i === 0 ? "border-white/10 opacity-40" : "border-white/10 bg-white/[0.04] text-white"}`}>{v}</span>)}
+        </div>
+        <table className="mt-3 w-full text-center text-[11px] text-slate-300">
+          <tbody>
+            {[["index", [0, 1, 2, 3, 4, 5, 6, 7]], ["parent[]", [-1, 0, 1, 2, -1, -1, 1, 6]], ["visited[]", [1, 1, 1, 1, 0, 0, 1, 1]]].map(([n, row]) => (
+              <tr key={n as string} className="border-b border-white/10"><td className="py-1.5 text-left font-mono text-slate-500">{n as string}</td>{(row as number[]).map((v, i) => <td key={i}>{v}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-3 text-xs text-slate-500">Step through it yourself in the live demo below.</p>
+      </div>
+    </Window>
+  );
+}
+
 export const demoSlides: Record<string, Slide[]> = {
   pulse: [
     { tab: "Dashboard", title: "Everything at a glance", body: "See every monitor, its response time and 30-day uptime on one live screen.", render: () => <PulseMock /> },
     { tab: "Alerts", title: "Alerts that reach you instantly", body: "Slack, SMS, email and webhooks — confirmed from a second region so you never get false alarms.", render: () => <PulseAlerts /> },
     { tab: "Status page", title: "A status page your customers trust", body: "Publish a branded page on your own domain. It updates itself the moment something changes.", render: () => <PulseStatus /> },
     { tab: "Reports", title: "Performance you can prove", body: "Response-time charts per region and uptime reports you can share with clients.", render: () => <PulseReport /> },
+  ],
+  "bus-route": [
+    { tab: "Plan", title: "Pick two stops, get the best route", body: "Choose fewest stops or lowest fare, and watch a bus drive the route on the map.", render: () => <BusMock /> },
+    { tab: "Fare", title: "Know the fare before you board", body: "Base fare, zone charges and transfer fees — every rupee explained, leg by leg.", render: () => <BusFare /> },
+    { tab: "Search viewer", title: "See exactly how it thinks", body: "A step-by-step view of the search: queue, visited stops and parents, one click at a time.", render: () => <BusBfs /> },
   ],
   ledger: [
     { tab: "Create", title: "An invoice in 60 seconds", body: "Pick a client, add items or tracked time, and watch the invoice build itself live.", render: () => <LedgerCreate /> },

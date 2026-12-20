@@ -36,6 +36,7 @@ export default async function ProductPage({ params }: Props) {
           <p className={`mt-4 bg-gradient-to-r ${p.accent} bg-clip-text text-2xl font-medium text-transparent`}>{p.tagline}</p>
           <p className="mt-4 max-w-2xl text-lg text-slate-300">{p.description}</p>
           <div className="mt-8 flex flex-wrap gap-3">
+            {p.demo && <Link href="#live-demo" className="rounded-full bg-gradient-to-r from-orange-400 to-rose-500 px-6 py-3 font-medium text-slate-900">Try live demo</Link>}
             <Link href="#pricing" className="rounded-full bg-white px-6 py-3 font-medium text-slate-900 hover:bg-slate-200">See pricing</Link>
             <Link href="/contact" className="rounded-full border border-white/20 px-6 py-3 font-medium text-white hover:bg-white/5">Book a demo</Link>
           </div>
@@ -56,6 +57,19 @@ export default async function ProductPage({ params }: Props) {
       </section>
 
       <ProductDemo slug={p.slug} accent={p.accent} />
+
+      {p.demo && (
+        <section id="live-demo" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-8">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 className="text-3xl font-semibold text-white">Try the live demo</h2>
+              <p className="mt-2 text-slate-400">The real planner, running right here. Pick stops, change modes, close a stop.</p>
+            </div>
+            <a href={p.demo} target="_blank" rel="noopener" className="rounded-full border border-white/20 px-4 py-2 text-sm text-white hover:bg-white/10">Open full screen ↗</a>
+          </div>
+          <iframe src={p.demo} title={`${p.name} live demo`} loading="lazy" className="mt-6 h-[820px] w-full rounded-3xl border border-white/10 bg-[#0A101C]" />
+        </section>
+      )}
 
       <section className="mx-auto max-w-6xl px-6 py-16">
         <h2 className="text-3xl font-semibold text-white">Everything you need</h2>

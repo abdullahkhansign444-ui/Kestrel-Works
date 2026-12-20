@@ -15,7 +15,7 @@ export default function Home() {
       <section className="glow">
         <div className="mx-auto max-w-6xl px-6 pb-24 pt-24 text-center md:pt-32">
           <span className="inline-block rounded-full border border-white/15 px-3 py-1 text-xs text-slate-300">
-            Now launching · 2 products
+            Now launching · 3 products
           </span>
           <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-semibold tracking-tight text-white md:text-6xl">
             Sharp tools for <span className="bg-gradient-to-r from-sky-400 to-emerald-400 bg-clip-text text-transparent">small teams</span>.
@@ -34,8 +34,8 @@ export default function Home() {
 
       <section id="products" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-20">
         <h2 className="text-3xl font-semibold text-white">Our products</h2>
-        <p className="mt-2 text-slate-400">Two focused apps. Use one, or both together.</p>
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
+        <p className="mt-2 text-slate-400">Three focused apps. Use one, or mix and match.</p>
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {products.map((p) => (
             <Link key={p.slug} href={`/products/${p.slug}`} className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 transition hover:border-white/25 hover:bg-white/[0.05]">
               <div className={`inline-flex rounded-2xl bg-gradient-to-br ${p.accent} p-3 text-slate-900`}>
@@ -44,7 +44,7 @@ export default function Home() {
               <h3 className="mt-6 text-2xl font-semibold text-white">{p.name}</h3>
               <p className="mt-2 text-lg text-slate-200">{p.tagline}</p>
               <p className="mt-3 text-slate-400">{p.description}</p>
-              <div className="mt-6 max-h-72 overflow-hidden rounded-2xl [mask-image:linear-gradient(to_bottom,black_55%,transparent)]"><Mock slug={p.slug} /></div>
+              <div className="mt-6 max-h-64 overflow-hidden rounded-2xl [mask-image:linear-gradient(to_bottom,black_55%,transparent)]"><Mock slug={p.slug} /></div>
               <ul className="mt-6 grid grid-cols-2 gap-2 text-sm text-slate-300">
                 {p.features.slice(0, 4).map((f) => (
                   <li key={f.title}>• {f.title}</li>
@@ -74,7 +74,7 @@ export default function Home() {
       <section className="mx-auto max-w-6xl px-6 py-24 text-center">
         <h2 className="text-3xl font-semibold text-white">Better together</h2>
         <p className="mx-auto mt-3 max-w-2xl text-slate-400">
-          Keep your client sites online with Pulse, and bill for that work with Ledger. Bundle both for 20% off.
+          Keep your client sites online with Pulse, bill for that work with Ledger, and get your riders moving with Bus Route. Bundle any two for 20% off.
         </p>
         <Link href="/contact" className="mt-8 inline-block rounded-full bg-gradient-to-r from-sky-400 to-emerald-400 px-6 py-3 font-medium text-slate-900">
           Talk to us
