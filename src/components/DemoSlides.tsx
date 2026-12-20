@@ -1,4 +1,4 @@
-import { Window, PulseMock, LedgerMock, BusMock } from "./Mockups";
+import { Window, PulseMock, BusMock, LearnMock } from "./Mockups";
 
 export type Slide = { tab: string; title: string; body: string; render: () => React.ReactNode };
 
@@ -98,84 +98,6 @@ function PulseReport() {
   );
 }
 
-/* ---------------- LEDGER ---------------- */
-function LedgerCreate() {
-  return (
-    <Window title="ledger.kestrelworks.app / new invoice">
-      <div className="grid gap-3 p-4 sm:grid-cols-2">
-        <div className="space-y-3">
-          <Card><p className="text-[11px] text-slate-500">Client</p><p className="text-sm text-white">Northwind Co. ▾</p></Card>
-          <Card><p className="text-[11px] text-slate-500">Currency · Tax</p><p className="text-sm text-white">USD · Sales tax 8%</p></Card>
-          <Card>
-            <p className="text-[11px] text-slate-500">Line items</p>
-            {[["Brand identity", "$2,400"], ["Website design", "$3,200"]].map(([n, a]) => (
-              <div key={n} className="mt-2 flex justify-between border-b border-white/10 pb-2 text-sm text-white"><span>{n}</span><span>{a}</span></div>
-            ))}
-            <p className="mt-2 text-xs text-emerald-400">+ Add item · Import tracked time (12.5h)</p>
-          </Card>
-        </div>
-        <div className="flex flex-col justify-between rounded-xl bg-white p-4 text-slate-800">
-          <div>
-            <p className="text-xs text-slate-500">Live preview</p>
-            <p className="mt-1 text-lg font-bold text-slate-900">INVOICE #0043</p>
-            <p className="mt-2 text-xs">Subtotal <span className="float-right">$5,600.00</span></p>
-            <p className="text-xs">Tax (8%) <span className="float-right">$448.00</span></p>
-            <p className="mt-2 border-t pt-2 text-base font-bold">Total <span className="float-right">$6,048.00</span></p>
-          </div>
-          <div className="mt-4 rounded-lg bg-emerald-500 py-2 text-center text-sm font-semibold text-white">Send invoice →</div>
-        </div>
-      </div>
-    </Window>
-  );
-}
-
-function LedgerExpenses() {
-  const rows = [["Adobe Creative Cloud", "Software", "$59.99"], ["WeWork day pass", "Office", "$32.00"], ["Delta Airlines", "Travel", "$412.40"], ["Figma", "Software", "$15.00"]];
-  return (
-    <Window title="ledger.kestrelworks.app / expenses">
-      <div className="grid gap-3 p-4 sm:grid-cols-5">
-        <Card className="flex flex-col items-center justify-center text-center sm:col-span-2">
-          <div className="flex h-28 w-20 flex-col justify-center rounded bg-white/90 p-2 text-[8px] leading-tight text-slate-700 shadow-lg">
-            <b>DELTA</b>Flight SFO→JFK<br />Mar 12<br /><b>$412.40</b>
-          </div>
-          <p className="mt-3 text-xs text-emerald-400">✓ Receipt scanned</p>
-          <p className="text-[11px] text-slate-500">Vendor, date &amp; amount detected</p>
-        </Card>
-        <div className="space-y-2 sm:col-span-3">
-          {rows.map(([n, c, a]) => (
-            <Card key={n} className="flex items-center justify-between !p-3 text-sm">
-              <div><p className="text-white">{n}</p><p className="text-[11px] text-slate-500">{c}</p></div>
-              <span className="text-slate-200">{a}</span>
-            </Card>
-          ))}
-        </div>
-      </div>
-    </Window>
-  );
-}
-
-function LedgerReports() {
-  const inc = [20, 28, 24, 36, 40, 38, 52, 60, 58, 72, 80, 95];
-  return (
-    <Window title="ledger.kestrelworks.app / reports">
-      <div className="p-4">
-        <div className="grid grid-cols-3 gap-3">
-          {[["Income", "$48,210", "text-emerald-400"], ["Expenses", "$11,930", "text-rose-400"], ["Profit", "$36,280", "text-sky-400"]].map(([l, v, c]) => (
-            <Card key={l}><p className="text-[11px] text-slate-500">{l}</p><p className={`mt-1 text-lg font-semibold ${c}`}>{v}</p></Card>
-          ))}
-        </div>
-        <Card className="mt-3">
-          <p className="mb-1 text-xs text-slate-400">Income · last 12 months</p>
-          <Line color="#34d399" pts={inc} fill />
-        </Card>
-        <div className="mt-3 flex items-center justify-between rounded-xl border border-emerald-400/30 bg-emerald-400/10 p-3 text-xs text-emerald-200">
-          <span>📄 Tax summary 2026 is ready</span><b>Download PDF</b>
-        </div>
-      </div>
-    </Window>
-  );
-}
-
 /* ---------------- BUS ROUTE ---------------- */
 function BusFare() {
   return (
@@ -224,6 +146,81 @@ function BusBfs() {
   );
 }
 
+/* ---------------- LEARN ---------------- */
+function LearnLangs() {
+  const L = [
+    ["C", "Fast and close to the hardware.", "10 topics · 50 questions"],
+    ["Python", "Easy to read, quick to start.", "5 topics · 10 questions"],
+    ["Java", "Object-oriented, built for big systems.", "5 topics · 10 questions"],
+    ["Node.js", "JavaScript on the server.", "5 topics · 10 questions"],
+  ];
+  return (
+    <Window title="learn.kestrelworks.app">
+      <div className="p-4">
+        <p className="text-center text-sm text-white">Sharp practice for student coders.</p>
+        <div className="mt-4 grid grid-cols-2 gap-3">
+          {L.map(([n, d, c]) => (
+            <Card key={n}>
+              <p className="text-[11px] text-emerald-400">{c}</p>
+              <p className="mt-1 text-lg font-semibold text-white">{n}</p>
+              <p className="mt-1 text-xs text-slate-400">{d}</p>
+              <div className="mt-3 rounded-lg bg-emerald-500 py-1.5 text-center text-xs font-semibold text-slate-900">Start learning {n}</div>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </Window>
+  );
+}
+
+function LearnLesson() {
+  const notes = [
+    ["What it is", "A pointer is a variable that stores the address of another variable."],
+    ["How it works", "&x means address of x. *p means go to that address and use the value there."],
+    ["Where it is used", "Functions that must change the caller's variables, arrays, strings and dynamic memory."],
+  ];
+  return (
+    <Window title="learn.kestrelworks.app / pointers">
+      <div className="p-4">
+        <Card>
+          <p className="text-base font-semibold text-white">Pointers</p>
+          <p className="mt-1 text-xs text-slate-400">A pointer holds an address. &amp;x gives the address of x and *p reads or writes the value at p.</p>
+          <div className="mt-3 w-fit rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-semibold text-slate-900">Hide notes</div>
+        </Card>
+        <div className="mt-3 space-y-2 rounded-xl border border-dashed border-emerald-400/50 p-3 text-xs text-slate-300">
+          {notes.map(([h, b]) => (
+            <div key={h}><p className="font-semibold text-emerald-400">{h}</p><p className="mt-0.5">{b}</p></div>
+          ))}
+          <pre className="overflow-x-auto rounded-lg bg-black/40 p-3 font-mono text-[11px] leading-5 text-slate-200">{`void swap(int *a, int *b) {\n  int t = *a; *a = *b; *b = t;\n}`}</pre>
+        </div>
+      </div>
+    </Window>
+  );
+}
+
+function LearnProgress() {
+  const topics: [string, number][] = [["Variables & types", 5], ["Conditionals", 4], ["Loops", 3], ["Arrays", 2], ["Pointers", 1], ["Operators", 0]];
+  const got = topics.reduce((a, [, d]) => a + d, 0);
+  return (
+    <Window title="learn.kestrelworks.app / progress">
+      <div className="p-4">
+        <div className="flex items-end justify-between">
+          <p className="text-sm text-white">C · your score</p>
+          <p className="text-lg font-semibold text-emerald-400">{got} / 30 correct</p>
+        </div>
+        <div className="mt-3 space-y-2">
+          {topics.map(([n, d]) => (
+            <Card key={n} className="!p-3">
+              <div className="flex justify-between text-xs"><span className="text-white">{n}</span><span className="text-slate-400">{d}/5</span></div>
+              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-teal-400" style={{ width: `${(d / 5) * 100}%` }} /></div>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </Window>
+  );
+}
+
 export const demoSlides: Record<string, Slide[]> = {
   pulse: [
     { tab: "Dashboard", title: "Everything at a glance", body: "See every monitor, its response time and 30-day uptime on one live screen.", render: () => <PulseMock /> },
@@ -236,10 +233,10 @@ export const demoSlides: Record<string, Slide[]> = {
     { tab: "Fare", title: "Know the fare before you board", body: "Base fare, zone charges and transfer fees — every rupee explained, leg by leg.", render: () => <BusFare /> },
     { tab: "Search viewer", title: "See exactly how it thinks", body: "A step-by-step view of the search: queue, visited stops and parents, one click at a time.", render: () => <BusBfs /> },
   ],
-  ledger: [
-    { tab: "Create", title: "An invoice in 60 seconds", body: "Pick a client, add items or tracked time, and watch the invoice build itself live.", render: () => <LedgerCreate /> },
-    { tab: "Get paid", title: "Paid faster, automatically", body: "Clients pay online from the invoice link, and polite reminders go out for you.", render: () => <LedgerMock /> },
-    { tab: "Expenses", title: "Receipts without the shoebox", body: "Snap a photo — Ledger reads the vendor, date and amount and files it for you.", render: () => <LedgerExpenses /> },
-    { tab: "Reports", title: "Tax time, sorted", body: "Profit & loss and a tax-ready summary your accountant will love.", render: () => <LedgerReports /> },
+  learn: [
+    { tab: "Languages", title: "Pick a language", body: "C, Python, Java or Node.js. Switch whenever you like and each language keeps its own score.", render: () => <LearnLangs /> },
+    { tab: "Lesson", title: "Learn the topic first", body: "A short lesson for every topic, plus a one-click teach-me note: what it is, how it works and where it is used.", render: () => <LearnLesson /> },
+    { tab: "Practice", title: "Predict the output", body: "Answer exam-style questions on real code and see straight away why an answer is right or wrong.", render: () => <LearnMock /> },
+    { tab: "Progress", title: "Watch your score grow", body: "A live score per topic and overall shows exactly what to revise next.", render: () => <LearnProgress /> },
   ],
 };

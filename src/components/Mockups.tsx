@@ -63,64 +63,8 @@ export function PulseMock() {
   );
 }
 
-export function LedgerMock() {
-  const rows = [
-    ["Brand identity design", "1", "$2,400.00"],
-    ["Website design (5 pages)", "1", "$3,200.00"],
-    ["Revision rounds", "3", "$450.00"],
-  ];
-  const recent = [
-    ["Northwind Co.", "Paid", "text-emerald-400 bg-emerald-400/10", "$5,200"],
-    ["Bluebird Studio", "Sent", "text-sky-400 bg-sky-400/10", "$1,850"],
-    ["Orbit Labs", "Overdue", "text-rose-400 bg-rose-400/10", "$920"],
-  ];
-  return (
-    <Window title="ledger.kestrelworks.app / invoices">
-      <div className="grid gap-4 p-4 sm:grid-cols-5">
-        <div className="rounded-xl bg-white p-4 text-slate-800 sm:col-span-3">
-          <div className="flex items-start justify-between">
-            <div>
-              <p className="text-lg font-bold text-slate-900">INVOICE</p>
-              <p className="text-[11px] text-slate-500">#INV-0042 · Due Jan 15</p>
-            </div>
-            <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">PAID</span>
-          </div>
-          <p className="mt-3 text-[11px] text-slate-500">Billed to</p>
-          <p className="text-sm font-medium">Northwind Co.</p>
-          <div className="mt-3 border-t border-slate-200 text-[12px]">
-            {rows.map(([d, q, a]) => (
-              <div key={d} className="flex justify-between border-b border-slate-100 py-1.5">
-                <span>{d} <span className="text-slate-400">×{q}</span></span><span>{a}</span>
-              </div>
-            ))}
-          </div>
-          <div className="mt-3 flex justify-between text-sm font-bold"><span>Total</span><span>$6,050.00</span></div>
-        </div>
-        <div className="space-y-2 sm:col-span-2">
-          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-            <p className="text-[11px] text-slate-500">This month</p>
-            <p className="text-xl font-semibold text-emerald-400">$12,480</p>
-            <div className="mt-2 flex h-10 items-end gap-1">
-              {[35, 50, 42, 65, 58, 80, 95].map((h, i) => <span key={i} style={{ height: `${h}%` }} className="flex-1 rounded-sm bg-gradient-to-t from-emerald-500/40 to-emerald-400" />)}
-            </div>
-          </div>
-          {recent.map(([n, s, c, a]) => (
-            <div key={n} className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] p-3 text-xs">
-              <div><p className="text-white">{n}</p><span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[10px] ${c}`}>{s}</span></div>
-              <span className="font-medium text-slate-200">{a}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="mx-4 mb-4 rounded-xl border border-emerald-400/30 bg-emerald-400/10 p-3 text-xs text-emerald-200">
-        ✉️ Reminder auto-sent to Orbit Labs — &ldquo;Friendly nudge: invoice #INV-0039 is 3 days overdue.&rdquo;
-      </div>
-    </Window>
-  );
-}
-
 export function Mock({ slug }: { slug: string }) {
-  return slug === "pulse" ? <PulseMock /> : slug === "bus-route" ? <BusMock /> : <LedgerMock />;
+  return slug === "pulse" ? <PulseMock /> : slug === "bus-route" ? <BusMock /> : <LearnMock />;
 }
 
 export function BusMock() {
@@ -150,6 +94,36 @@ export function BusMock() {
             <p className="text-[10px] text-slate-500">{l}</p><p className={`text-base font-semibold ${c}`}>{v}</p>
           </div>
         ))}
+      </div>
+    </Window>
+  );
+}
+
+export function LearnMock() {
+  const langs = ["C", "Python", "Java", "Node.js"];
+  const opts = [["10", "no"], ["20", "ok"], ["An address", ""], ["Error", ""]];
+  return (
+    <Window title="learn.kestrelworks.app / pointers">
+      <div className="p-4">
+        <div className="flex flex-wrap items-center gap-2">
+          {langs.map((l) => (
+            <span key={l} className={`rounded-full border px-3 py-1 text-xs ${l === "C" ? "border-emerald-400 bg-emerald-400 font-semibold text-slate-900" : "border-white/10 text-slate-400"}`}>{l}</span>
+          ))}
+          <span className="ml-auto text-xs text-slate-500">7 / 20 correct</span>
+        </div>
+        <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10">
+          <div className="h-full w-[35%] rounded-full bg-gradient-to-r from-emerald-400 to-teal-400" />
+        </div>
+        <p className="mt-4 text-xs text-slate-400">Question 1: what does this print?</p>
+        <pre className="mt-2 overflow-x-auto rounded-lg bg-black/40 p-3 font-mono text-[12px] leading-5 text-slate-200">{`int x = 10;\nint *p = &x;\n*p = 20;\nprintf("%d", x);`}</pre>
+        <div className="mt-3 grid grid-cols-2 gap-2 font-mono text-xs">
+          {opts.map(([o, s]) => (
+            <span key={o} className={`rounded-lg border px-3 py-2 ${s === "ok" ? "border-emerald-400 bg-emerald-400/15 text-white" : s === "no" ? "border-rose-400 bg-rose-400/15 text-white" : "border-white/10 text-slate-300"}`}>{o}</span>
+          ))}
+        </div>
+        <p className="mt-3 rounded-lg border border-white/10 bg-white/[0.03] p-3 text-xs leading-5 text-slate-300">
+          ❌ <b>Not quite.</b> p points to x, so <code>*p = 20</code> changes x itself, not a copy. <b className="text-emerald-400">Right answer: 20.</b>
+        </p>
       </div>
     </Window>
   );

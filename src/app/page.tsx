@@ -74,7 +74,7 @@ export default function Home() {
       <section className="mx-auto max-w-6xl px-6 py-24 text-center">
         <h2 className="text-3xl font-semibold text-white">Better together</h2>
         <p className="mx-auto mt-3 max-w-2xl text-slate-400">
-          Keep your client sites online with Pulse, bill for that work with Ledger, and get your riders moving with Bus Route. Bundle any two for 20% off.
+          Keep your client sites online with Pulse, get your riders moving with Bus Route, and help students level up with Learn. Bundle any two for 20% off.
         </p>
         <Link href="/contact" className="mt-8 inline-block rounded-full bg-gradient-to-r from-sky-400 to-emerald-400 px-6 py-3 font-medium text-slate-900">
           Talk to us

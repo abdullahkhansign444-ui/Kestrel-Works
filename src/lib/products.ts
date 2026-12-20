@@ -21,13 +21,14 @@ export type Product = {
   stats: { value: string; label: string }[];
   quote: { text: string; name: string; role: string };
   demo?: string; // path to a live interactive demo (embedded on the product page)
+  demoText?: string; // one-line intro shown above the live demo
 };
 
 export const company = {
   name: "Kestrel Works",
   tagline: "Sharp tools for small teams.",
   mission:
-    "We build focused software that helps independent professionals, small teams and cities keep things running — without enterprise complexity or enterprise prices.",
+    "We build focused software that helps small teams, cities and students keep things running — without enterprise complexity or enterprise prices.",
   email: "hello@kestrelworks.app",
   founded: 2026,
 };
@@ -64,33 +65,35 @@ const catalog: Product[] = [
     ],
   },
   {
-    slug: "ledger",
-    name: "Kestrel Ledger",
-    tagline: "Invoicing and expenses, done in minutes.",
+    slug: "learn",
+    name: "Kestrel Learn",
+    tagline: "Sharp practice for student coders.",
     description:
-      "Ledger gives freelancers and small studios beautiful invoices, automatic payment reminders, expense tracking and tax-ready reports — all in one calm, simple place.",
+      "Learn C, Python, Java and Node.js topic by topic: read a short lesson, predict the output of real code, and get an instant explanation of every answer, right or wrong.",
     accent: "from-emerald-400 to-teal-500",
-    icon: "M6 3h12v18l-3-2-3 2-3-2-3 2V3zm3 5h6m-6 4h6m-6 4h3",
+    icon: "M12 3L2 8l10 5 10-5-10-5zM6 10.5V16c0 1 2.7 3 6 3s6-2 6-3v-5.5",
+    demo: "/demos/learn.html",
+    demoText: "The real practice app, running right here. Pick a language, open a topic and answer a question.",
     features: [
-      { title: "Invoices in 60 seconds", body: "Professional templates with your logo, multiple currencies and tax rates." },
-      { title: "Automatic reminders", body: "Polite follow-ups go out on schedule so you never have to chase a payment." },
-      { title: "Online payments", body: "Clients pay by card or bank transfer straight from the invoice link." },
-      { title: "Expense capture", body: "Snap a receipt and Ledger reads the vendor, amount and date for you." },
-      { title: "Time tracking", body: "Track billable hours per project and turn them into an invoice in one click." },
-      { title: "Tax-ready reports", body: "Profit & loss and tax summaries you can hand straight to your accountant." },
+      { title: "Four languages", body: "C, Python, Java and Node.js in one place. Switch any time and each keeps its own score." },
+      { title: "Topic by topic", body: "Variables, loops, arrays, pointers, functions, classes, async and more, one short lesson each." },
+      { title: "Predict the output", body: "Real code snippets with multiple-choice answers, just like exam questions." },
+      { title: "Instant explanations", body: "See why a wrong answer is wrong and why the right one works, the moment you click." },
+      { title: "\"Teach me\" notes", body: "One click opens what it is, how it works, where it is used and how to write it." },
+      { title: "Live score", body: "A score per topic and overall, in light or dark mode, so you know what to revise next." },
     ],
-    stats: [{ value: "2.4x", label: "Faster payments" }, { value: "130+", label: "Currencies" }, { value: "60s", label: "To send an invoice" }, { value: "$48M", label: "Invoiced to date" }],
-    quote: { text: "I used to spend Sundays chasing invoices. With Ledger the reminders just happen, and I get paid nearly two weeks sooner.", name: "Daniel Reyes", role: "Freelance designer" },
-    steps: ["Add your client", "Send the invoice", "Get paid faster"],
+    stats: [{ value: "4", label: "Languages" }, { value: "25", label: "Topics" }, { value: "80", label: "Practice questions" }, { value: "Instant", label: "Explanations" }],
+    quote: { text: "I finally understood pointers after the teach-me note and a few wrong answers explained properly. It feels like exam practice without the stress.", name: "Hira Ahmed", role: "CS student (sample)" },
+    steps: ["Pick a language", "Read the lesson", "Answer and learn why"],
     plans: [
-      { name: "Solo", price: "$0", period: "forever", blurb: "For getting started.", features: ["3 active clients", "Unlimited invoices", "Payment reminders", "Basic reports"] },
-      { name: "Freelancer", price: "$12", period: "/month", blurb: "For full-time independents.", features: ["Unlimited clients", "Online payments", "Receipt scanning", "Time tracking", "Tax reports"], highlight: true },
-      { name: "Studio", price: "$29", period: "/month", blurb: "For small studios.", features: ["Everything in Freelancer", "3 team seats", "Recurring invoices", "Client portal", "Priority support"] },
+      { name: "Student", price: "$0", period: "forever", blurb: "For self-study.", features: ["All 4 languages", "Lessons and teach-me notes", "Instant explanations", "Live score"] },
+      { name: "Plus", price: "$4", period: "/month", blurb: "For serious exam prep.", features: ["Saved progress", "Weak-topic review", "New topics every month", "Printable cheat sheets"], highlight: true },
+      { name: "Classroom", price: "$19", period: "/month", blurb: "For teachers and study groups.", features: ["Up to 40 students", "Assign topics", "Class progress view", "Custom question sets", "Email support"] },
     ],
     faqs: [
-      { q: "Which currencies are supported?", a: "More than 130 currencies, with exchange rates updated daily." },
-      { q: "Is my financial data secure?", a: "Data is encrypted in transit and at rest, and backed up daily." },
-      { q: "Can I import from another tool?", a: "Yes — import clients and past invoices from a CSV file in a few clicks." },
+      { q: "Do I need to sign up?", a: "No. Open the demo on this page, pick a language and start practising." },
+      { q: "Which languages are covered?", a: "C, Python, Java and Node.js today, with more planned." },
+      { q: "Are wrong answers explained?", a: "Yes. Every answer shows why it is right or why it is wrong, with the correct result." },
     ],
   },
   {
@@ -102,6 +105,7 @@ const catalog: Product[] = [
     accent: "from-orange-400 to-rose-500",
     icon: "M5 17h14M6 4h12a2 2 0 012 2v11H4V6a2 2 0 012-2zM4 11h16M8 19v2m8-2v2",
     demo: "/demos/bus-route.html",
+    demoText: "The real planner, running right here. Pick stops, change modes, close a stop.",
     features: [
       { title: "Two smart modes", body: "Choose the fewest stops or the lowest fare — the planner ranks every option for you." },
       { title: "Clear fare breakdown", body: "See base fare, zone charges and transfer fees add up before you board." },
@@ -126,8 +130,8 @@ const catalog: Product[] = [
   },
 ];
 
-// Display order on the site: Bus Route first, then Pulse, then Ledger.
-const order = ["bus-route", "pulse", "ledger"];
+// Display order on the site: Bus Route first, then Pulse, then Learn.
+const order = ["bus-route", "pulse", "learn"];
 export const products: Product[] = order.map((slug) => catalog.find((p) => p.slug === slug)!);
 
 export function getProduct(slug: string) {
