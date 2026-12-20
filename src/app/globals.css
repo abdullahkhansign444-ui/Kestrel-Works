@@ -27,3 +27,8 @@ body {
     radial-gradient(600px circle at 20% 0%, rgba(56, 189, 248, 0.18), transparent 60%),
     radial-gradient(500px circle at 85% 10%, rgba(52, 211, 153, 0.14), transparent 60%);
 }
+
+@keyframes slidein {
+  from { opacity: 0; transform: translateX(24px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}

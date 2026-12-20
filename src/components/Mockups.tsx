@@ -4,7 +4,7 @@ const bars = (seed: number, n = 40) =>
     return 30 + Math.round((v + 0.8) * 30);
   });
 
-function Window({ title, children }: { title: string; children: React.ReactNode }) {
+export function Window({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#0c1223] shadow-2xl shadow-sky-500/10">
       <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">

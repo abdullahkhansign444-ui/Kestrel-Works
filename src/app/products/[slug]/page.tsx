@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Icon, check } from "@/components/Icon";
 import { getProduct, products } from "@/lib/products";
 import { Mock } from "@/components/Mockups";
+import { ProductDemo } from "@/components/ProductDemo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -53,6 +54,8 @@ export default async function ProductPage({ params }: Props) {
           ))}
         </div>
       </section>
+
+      <ProductDemo slug={p.slug} accent={p.accent} />
 
       <section className="mx-auto max-w-6xl px-6 py-16">
         <h2 className="text-3xl font-semibold text-white">Everything you need</h2>
